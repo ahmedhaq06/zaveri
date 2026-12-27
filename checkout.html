@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample checkout — ZAVERI &amp; CO.</title>
+    <meta
+      name="description"
+      content="The Zaveri &amp; Co. sample checkout. A working demonstration till: validate the form, place a pretend order and view a confirmation. No card is charged."
+    />
+    <meta name="theme-color" content="#0d1b2e" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body data-page="checkout">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="site-chrome-top"></div>
+
+    <main id="main" tabindex="-1">
+      <header class="page-head page-head--checkout">
+        <div class="shell">
+          <p class="kicker">Sample checkout · The till</p>
+          <h1 class="page-title">The pretend till.</h1>
+          <div class="page-head__row">
+            <p class="page-head__lede">
+              It works like a real checkout, minus the part where anyone takes your money. The form
+              checks itself, the sums add up and the order lands on a confirmation page — and then
+              nothing happens, because none of this is real.
+            </p>
+            <aside class="page-head__note page-head__note--table">
+              <p class="mono-label">Please don’t use a real card</p>
+              <p>
+                This is a sample shop. Nothing you type here is sent anywhere or stored beyond this
+                browser tab. Use the sample details button and keep your actual card in your wallet.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <section class="checkout" aria-label="Checkout">
+        <div class="shell">
+          <div class="empty-panel checkout__empty" data-checkout-empty hidden>
+            <p class="kicker">Nothing to check out</p>
+            <h2>Your bag is empty.</h2>
+            <p>
+              The till needs something in it. Put a piece in the bag from the cabinet, or take a
+              couple of loose stones to The Table first and decide there.
+            </p>
+            <div class="empty-panel__actions">
+              <a class="btn" href="shop.html"
+                >Browse the cabinet <span class="arr" aria-hidden="true"></span
+              ></a>
+              <a class="btn btn--ghost" href="table.html">Open The Table</a>
+            </div>
+          </div>
+
+          <div class="checkout__grid" data-checkout>
+            <form class="checkout__form" data-checkout-form novalidate>
+              <div class="form-status" data-error-summary role="alert" tabindex="-1" hidden>
+                <h2 class="form-status__title" data-error-title>There are a few things to fix.</h2>
+                <ul class="form-status__list" data-error-list></ul>
+              </div>
+
+              <fieldset class="form-section">
+                <legend class="form-section__legend">
+                  <span class="form-section__num">01</span> How should it reach you?
+                </legend>
+                <div class="radio-cards">
+                  <label class="radio-card">
+                    <input
+                      type="radio"
+                      id="delivery-courier"
+                      name="deliveryMethod"
+                      value="courier"
+                    />
+                    <span class="radio-card__body">
+                      <span class="radio-card__title">Insured courier</span>
+                      <span class="radio-card__meta"
+                        >2–3 working days · Free over ₹50,000, otherwise ₹1,200 · needs a
+                        signature</span
+                      >
+                    </span>
+                  </label>
+                  <label class="radio-card">
+                    <input
+                      type="radio"
+                      id="delivery-collect"
+                      name="deliveryMethod"
+                      value="collect"
+                    />
+                    <span class="radio-card__body">
+                      <span class="radio-card__title">Collect from the Kala Ghoda salon</span>
+                      <span class="radio-card__meta"
+                        >14 Rope Walk Lane, Tue–Sun 11–7:30 · Complimentary</span
+                      >
+                    </span>
+                  </label>
+                </div>
+                <p
+                  class="field__error"
+                  id="err-deliveryMethod"
+                  data-error-for="deliveryMethod"
+                  hidden
+                ></p>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend class="form-section__legend">
+                  <span class="form-section__num">02</span> Where do we send the pretend receipt?
+                </legend>
+                <div class="field">
+                  <label class="field__label" for="email">Email</label>
+                  <input
+                    class="field__input"
+                    id="email"
+                    name="email"
+                    type="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    aria-describedby="email-hint err-email"
+                  />
+                  <p class="field__hint" id="email-hint">
+                    Nothing is actually sent. This is a fake address for a fake receipt.
+                  </p>
+                  <p class="field__error" id="err-email" data-error-for="email" hidden></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="phone"
+                    >Phone <span class="field__optional">optional</span></label
+                  >
+                  <input
+                    class="field__input"
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    placeholder="+44 (0)20 7946 0321"
+                    aria-describedby="phone-hint"
+                  />
+                  <p class="field__hint" id="phone-hint">
+                    Only if you would like a pretend call. We never ring, text or sell anything.
+                  </p>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section" data-address-fields>
+                <legend class="form-section__legend">
+                  <span class="form-section__num">03</span> Delivery address
+                </legend>
+                <p class="fieldset__note" data-collect-note hidden>
+                  Collecting from the arch? No address needed — the piece will be waiting at 14 14
+                  Rope Walk Lane, Kala Ghoda, Tue–Sun 11–7:30. We use the name on the card to label
+                  it.
+                </p>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="firstName">First name</label>
+                    <input
+                      class="field__input"
+                      id="firstName"
+                      name="firstName"
+                      type="text"
+                      autocomplete="given-name"
+                      aria-describedby="err-firstName"
+                    />
+                    <p
+                      class="field__error"
+                      id="err-firstName"
+                      data-error-for="firstName"
+                      hidden
+                    ></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="lastName">Last name</label>
+                    <input
+                      class="field__input"
+                      id="lastName"
+                      name="lastName"
+                      type="text"
+                      autocomplete="family-name"
+                      aria-describedby="err-lastName"
+                    />
+                    <p class="field__error" id="err-lastName" data-error-for="lastName" hidden></p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="address1">Street address</label>
+                  <input
+                    class="field__input"
+                    id="address1"
+                    name="address1"
+                    type="text"
+                    autocomplete="address-line1"
+                    placeholder="14 Rope Walk Lane"
+                    aria-describedby="err-address1"
+                  />
+                  <p class="field__error" id="err-address1" data-error-for="address1" hidden></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="address2"
+                    >Flat, arch or building <span class="field__optional">optional</span></label
+                  >
+                  <input
+                    class="field__input"
+                    id="address2"
+                    name="address2"
+                    type="text"
+                    autocomplete="address-line2"
+                    placeholder="Arch 4"
+                  />
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="city">Town or city</label>
+                    <input
+                      class="field__input"
+                      id="city"
+                      name="city"
+                      type="text"
+                      autocomplete="address-level2"
+                      aria-describedby="err-city"
+                    />
+                    <p class="field__error" id="err-city" data-error-for="city" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="postcode">PIN code</label>
+                    <input
+                      class="field__input"
+                      id="postcode"
+                      name="postcode"
+                      type="text"
+                      autocomplete="postal-code"
+                      autocapitalize="characters"
+                      spellcheck="false"
+                      placeholder="400001"
+                      aria-describedby="err-postcode"
+                    />
+                    <p class="field__error" id="err-postcode" data-error-for="postcode" hidden></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend class="form-section__legend">
+                  <span class="form-section__num">04</span> Card details (pretend)
+                </legend>
+                <p class="fieldset__note">
+                  Nothing here is sent anywhere. This form is checked in your browser and the card
+                  number is only run through a Luhn check to see whether it looks like a card. Use
+                  the sample details button so you never have to type a real one.
+                </p>
+                <div class="field">
+                  <label class="field__label" for="cardName">Name on card</label>
+                  <input
+                    class="field__input"
+                    id="cardName"
+                    name="cardName"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Sam Rivera"
+                    aria-describedby="err-cardName"
+                  />
+                  <p class="field__error" id="err-cardName" data-error-for="cardName" hidden></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="cardNumber">Card number</label>
+                  <input
+                    class="field__input field__input--mono"
+                    id="cardNumber"
+                    name="cardNumber"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    maxlength="23"
+                    placeholder="4242 4242 4242 4242"
+                    data-format="card"
+                    aria-describedby="cardNumber-hint err-cardNumber"
+                  />
+                  <p class="field__hint" id="cardNumber-hint">
+                    Test number: 4242 4242 4242 4242. Any Luhn-valid number works.
+                  </p>
+                  <p
+                    class="field__error"
+                    id="err-cardNumber"
+                    data-error-for="cardNumber"
+                    hidden
+                  ></p>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="cardExpiry">Expiry</label>
+                    <input
+                      class="field__input field__input--mono"
+                      id="cardExpiry"
+                      name="cardExpiry"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      maxlength="5"
+                      placeholder="MM/YY"
+                      data-format="expiry"
+                      aria-describedby="err-cardExpiry"
+                    />
+                    <p
+                      class="field__error"
+                      id="err-cardExpiry"
+                      data-error-for="cardExpiry"
+                      hidden
+                    ></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="cardCvc">CVC</label>
+                    <input
+                      class="field__input field__input--mono"
+                      id="cardCvc"
+                      name="cardCvc"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      maxlength="4"
+                      placeholder="123"
+                      data-format="cvc"
+                      aria-describedby="err-cardCvc"
+                    />
+                    <p class="field__error" id="err-cardCvc" data-error-for="cardCvc" hidden></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="checkout__actions">
+                <button class="btn btn--big" type="submit">
+                  Place pretend order <span class="arr" aria-hidden="true"></span>
+                </button>
+                <button class="btn btn--ghost btn--big" type="button" data-fill-sample>
+                  Fill with sample details
+                </button>
+              </div>
+              <p class="checkout__fineprint">
+                Pressing “Place pretend order” does not buy anything. No card is charged, no data
+                leaves this page and no order reaches Hard Press — there is no Hard Press. The
+                confirmation page is stored in this browser only.
+              </p>
+            </form>
+
+            <aside class="checkout__aside" aria-labelledby="summary-title">
+              <div class="summary" data-summary>
+                <h2 class="summary__title" id="summary-title">Your bag</h2>
+                <ul class="summary__lines" data-summary-lines></ul>
+                <dl class="summary__totals">
+                  <div class="summary__row">
+                    <dt>Subtotal</dt>
+                    <dd data-summary-subtotal>₹0</dd>
+                  </div>
+                  <div class="summary__row">
+                    <dt data-summary-delivery-label>Insured courier</dt>
+                    <dd data-summary-delivery>Free</dd>
+                  </div>
+                  <div class="summary__row summary__row--total">
+                    <dt>Total</dt>
+                    <dd data-summary-total>₹0</dd>
+                  </div>
+                </dl>
+                <p class="summary__note" data-summary-delivery-note></p>
+                <p class="summary__sample">
+                  <strong>Sample checkout.</strong> No card is charged and nothing is posted. Prices
+                  include VAT (in theory).
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-chrome-bottom"></div>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

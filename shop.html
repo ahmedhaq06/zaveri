@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Collection — ZAVERI &amp; CO.</title>
+    <meta
+      name="description"
+      content="Browse the Zaveri &amp; Co. collection: GIA and IGI certified loose diamonds, platinum rings, necklaces and earrings, priced in Indian rupees."
+    />
+    <meta name="theme-color" content="#0d1b2e" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body data-page="shop">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="site-chrome-top"></div>
+
+    <main id="main" tabindex="-1">
+      <header class="page-head page-head--shop">
+        <div class="shell">
+          <p class="kicker">The cabinet · Sample stock</p>
+          <h1 class="page-title">Everything we’ve got.</h1>
+          <div class="page-head__row">
+            <p class="page-head__lede">
+              Four loose stones, four rings, two necklaces, two pairs of earrings. No “collections”,
+              no “curated stories”, no things we can’t make again. Filter it, sort it, or put the
+              stones on the table and let them argue it out.
+            </p>
+            <aside class="page-head__note">
+              <span class="stamp stamp--brick">Fictional stock</span>
+              <p>
+                Every piece, price and report number here is invented. Prices are in Indian rupees
+                (₹) and include taxes.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <section class="catalogue" aria-labelledby="catalogue-title">
+        <div class="shell">
+          <h2 id="catalogue-title" class="visually-hidden">Shop the catalogue</h2>
+          <div class="toolbar">
+            <nav class="tabs" data-shop-tabs aria-label="Filter the cabinet by category"></nav>
+            <div class="toolbar__sort">
+              <label for="shop-sort">Sort by</label>
+              <select id="shop-sort" data-shop-sort></select>
+            </div>
+          </div>
+          <p class="catalogue__count" data-shop-count aria-live="polite"></p>
+          <div class="product-grid product-grid--shop" data-shop-grid></div>
+          <div class="empty-panel" data-shop-empty hidden>
+            <p class="kicker">Nothing under that label</p>
+            <h2>We don’t have a shelf by that name.</h2>
+            <p>
+              Try the whole cabinet, or one of the four things we actually make: loose stones,
+              rings, necklaces and earrings.
+            </p>
+            <a class="btn" href="shop.html"
+              >Show everything <span class="arr" aria-hidden="true"></span
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cross-sell on-dark" data-anim="rise" aria-labelledby="cross-sell-title">
+        <div class="shell cross-sell__inner">
+          <div class="cross-sell__title">
+            <p class="kicker kicker--light">Can’t decide between two?</p>
+            <h2 id="cross-sell-title">Put them both on the table.</h2>
+          </div>
+          <p class="cross-sell__copy">
+            The Table draws loose stones to the same scale, lines up the grades and writes down
+            exactly what the extra money buys. Up to three at a time; no account needed.
+          </p>
+          <a class="btn btn--fluor" href="table.html"
+            >Open The Table <span class="arr" aria-hidden="true"></span
+          ></a>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-chrome-bottom"></div>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Table — ZAVERI &amp; CO.</title>
+    <meta
+      name="description"
+      content="The Table by Zaveri &amp; Co.: place up to three loose diamonds side by side at true relative scale, compare grades and see what the difference in rupees buys."
+    />
+    <meta name="theme-color" content="#0d1b2e" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body data-page="table">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="site-chrome-top"></div>
+
+    <main id="main" tabindex="-1">
+      <header class="page-head page-head--table">
+        <div class="shell">
+          <p class="kicker">The Table · Signature instrument</p>
+          <h1 class="page-title">
+            Put them side by side.<br /><span class="page-title__accent"
+              >We’ll do the arithmetic.</span
+            >
+          </h1>
+          <div class="page-head__row">
+            <p class="page-head__lede">
+              Up to three loose stones, drawn at the same scale, with the trade-offs written in
+              plain English. Most people hesitate between two; this is where the hesitation earns
+              its keep.
+            </p>
+            <aside class="page-head__note page-head__note--table">
+              <p class="mono-label">How it works</p>
+              <ol class="mini-steps">
+                <li>Put up to three stones on the table from the shop or a product page.</li>
+                <li>We draw them to one scale and line up the ledger.</li>
+                <li>The cheapest becomes the anchor. Everything else is measured against it.</li>
+              </ol>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <section class="table-workspace" aria-label="The comparison table">
+        <div class="shell">
+          <div id="table-root" data-table-page>
+            <noscript>
+              <div class="empty-panel">
+                <h2>The Table needs JavaScript.</h2>
+                <p>
+                  It draws the stones and does the sums in your browser. Turn JavaScript on to use
+                  it.
+                </p>
+              </div>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-after" data-anim="rise" aria-labelledby="table-after-title">
+        <div class="shell table-after__inner">
+          <div>
+            <p class="kicker">Still weighing it up?</p>
+            <h2 id="table-after-title">The short version is about 900 words.</h2>
+          </div>
+          <p>
+            It explains why we start with cut, where to stop on colour, what “eye-clean” really
+            means and why carat is the worst place to spend your last rupee.
+          </p>
+          <a class="btn btn--ghost" href="short-version.html"
+            >Read The Short Version <span class="arr" aria-hidden="true"></span
+          ></a>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-chrome-bottom"></div>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

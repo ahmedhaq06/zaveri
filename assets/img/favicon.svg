@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hard Press">
+  <rect width="64" height="64" rx="8" fill="#143D35"/>
+  <path d="M20 18h24l10 11-22 21-22-21z" fill="#D9F24B" stroke="#F2F4EF" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M20 18l6 11h12l6-11M10 29h44M26 29l6 21 6-21" fill="none" stroke="#143D35" stroke-width="2" stroke-linejoin="round"/>
+</svg>

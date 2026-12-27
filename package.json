@@ -1,0 +1,24 @@
+{
+  "name": "hard-press",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HARD PRESS — a fictional sample diamond jewellery storefront with the lights on.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.js",
+    "test:all": "npm run test && npm run test:e2e",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "gate": "npm run lint && npm run format:check && npm run test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.39.1",
+    "globals": "^16.5.0",
+    "playwright-core": "^1.56.1",
+    "prettier": "^3.6.2"
+  }
+}
