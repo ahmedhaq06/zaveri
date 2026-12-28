@@ -64,7 +64,8 @@ export const CATEGORIES = Object.freeze([
     label: 'Rings',
     singular: 'Ring',
     code: 'R',
-    blurb: 'Platinum only. Set low, finished properly, sized once for free in the first year.',
+    blurb:
+      'Mostly platinum, plus one hand-carved 92.5 silver kada. Finished properly, sized once for free in the first year.',
   },
   {
     id: 'necklaces',
@@ -140,7 +141,7 @@ const HONEST_STONE_NOTE_TITLES = [
  * @property {string} category - One of the CATEGORIES ids.
  * @property {string} name - Product name.
  * @property {number} price - Whole Indian rupees, inclusive of taxes.
- * @property {number} caratTotal - Total carat weight, used for sorting.
+ * @property {number} caratTotal - Total carat weight, used for sorting; 0 for pieces with no diamonds.
  * @property {string} image - Path to the product image.
  * @property {string} imageAlt - Alternative text for the image.
  * @property {string} meta - Short specification line for cards and summaries.
@@ -755,6 +756,52 @@ export const PRODUCTS = [
       {
         title: 'The honest bit',
         body: 'Small stones mean small sparkle. These are for a line of light around the lobe, not a firework. If you want one big flash per ear, the Two-Aperture Studs are the better buy.',
+      },
+    ],
+  },
+  {
+    id: 'jyotirlinga-kada',
+    code: 'R–05',
+    category: 'rings',
+    name: '12 Jyotirlinga Kada',
+    price: 28500,
+    caratTotal: 0,
+    image: 'assets/img/jyotirlinga-kada.jpg',
+    imageAlt:
+      'A 92.5 sterling silver kada carved with twelve Jyotirlinga panels and Om motifs, with a pierced honeycomb interior, resting on dark marble beside a lit diya.',
+    meta: '92.5 sterling silver · 12 Jyotirlinga relief',
+    short:
+      'Twelve Jyotirlinga panels and a honeycomb interior, hand-finished in 92.5 sterling silver.',
+    description:
+      'A wide 92.5 sterling silver kada worked around twelve Jyotirlinga panels, with Om motifs and Devanagari script chasing the rims. The inside is pierced in a honeycomb lattice, which takes weight out of the band and lets air reach the wrist. It is the one piece in the cabinet with no diamond — kept for the carving, not the carat.',
+    options: {
+      label: 'Size',
+      values: ['2.4 in', '2.6 in', '2.8 in'],
+      defaultValue: '2.6 in',
+      hint: 'Inner diameter in inches. Fixed size; first adjustment free within 12 months at the salon.',
+    },
+    specs: [
+      { label: 'Metal', value: '92.5 sterling silver, BIS hallmark' },
+      { label: 'Motif', value: 'Twelve Jyotirlinga panels with Om and Devanagari script' },
+      { label: 'Interior', value: 'Pierced honeycomb lattice' },
+      { label: 'Width', value: '22 mm at the face' },
+      { label: 'Finish', value: 'Oxidised recesses, brushed silver faces' },
+      { label: 'Size shown', value: '2.6 in inner diameter' },
+      { label: 'Weight', value: 'Approx. 48 g (size 2.6 in)' },
+      { label: 'Made', value: 'Hand-finished in our Kala Ghoda atelier, Mumbai' },
+    ],
+    notes: [
+      {
+        title: "What you're paying for",
+        body: 'Sterling silver and bench hours, mostly. The band is 92.5 silver, and each of the twelve panels is raised, chased and oxidised by hand so the lingam and Om reliefs sit proud of the dark ground. The pierced interior is slower to finish than a plain band, and that labour is in the price.',
+      },
+      {
+        title: 'The honeycomb inside',
+        body: 'The inner gallery is pierced in a honeycomb pattern, which takes real weight out of a wide silver band and lets air reach the wrist. It is also where dust and soap will collect first. A soft brush, warm water and a minute once a month keeps it clean.',
+      },
+      {
+        title: 'The honest bit',
+        body: 'It is sterling silver, not platinum, and it is the one piece here with no diamond. Silver patinas and the recesses will darken with wear; we think that suits the carving rather than spoils it. You are paying for silver weight and handwork, not a certificate.',
       },
     ],
   },

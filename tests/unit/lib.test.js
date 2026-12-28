@@ -131,9 +131,9 @@ test('catalogue lookups and filters are pure and defensive', () => {
   assert.equal(STONES.length, 4);
   assert.ok(STONES.every((product) => product.category === 'stones' && product.stone));
   assert.equal(getStones(PRODUCTS).length, 4);
-  assert.equal(filterProducts(PRODUCTS, 'rings').length, 4);
-  assert.equal(filterProducts(PRODUCTS, undefined).length, 12);
-  assert.equal(filterProducts(PRODUCTS, 'all').length, 12);
+  assert.equal(filterProducts(PRODUCTS, 'rings').length, 5);
+  assert.equal(filterProducts(PRODUCTS, undefined).length, 13);
+  assert.equal(filterProducts(PRODUCTS, 'all').length, 13);
   assert.equal(filterProducts(PRODUCTS, 'hats').length, 0);
   const filtered = filterProducts(PRODUCTS, 'earrings');
   filtered.pop();
@@ -150,11 +150,11 @@ test('sorting covers every published key, falls back safely and never mutates', 
     PRODUCTS.map((product) => product.id),
   );
   const ascending = sortProducts(frozen, 'price-asc');
-  assert.equal(ascending[0].id, 'court-huggies');
+  assert.equal(ascending[0].id, 'jyotirlinga-kada');
   assert.equal(ascending.at(-1).id, 'tanner-court-solitaire');
   const descending = sortProducts(frozen, 'price-desc');
   assert.equal(descending[0].id, 'tanner-court-solitaire');
-  assert.equal(descending.at(-1).id, 'court-huggies');
+  assert.equal(descending.at(-1).id, 'jyotirlinga-kada');
   assert.equal(sortProducts(frozen, 'carat-desc')[0].id, 'the-121');
   const byName = sortProducts(frozen, 'name-asc');
   assert.equal(byName[0].id, 'the-052');
@@ -188,7 +188,7 @@ test('related products prefer the same category and respect the limit', () => {
     relatedRing.every((product) => product.category === 'rings' && product.id !== 'the-arch'),
   );
   assert.equal(relatedRing.length, 3);
-  assert.equal(getRelatedProducts(PRODUCTS, 'the-arch', 99).length, 11);
+  assert.equal(getRelatedProducts(PRODUCTS, 'the-arch', 99).length, 12);
   assert.deepEqual(getRelatedProducts(PRODUCTS, 'missing'), []);
   assert.deepEqual(getRelatedProducts(PRODUCTS, 'the-121', 0), []);
 });

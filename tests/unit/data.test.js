@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -53,13 +53,13 @@ test('categories and sort options are unique and complete', () => {
   assert.equal(DELIVERY.courierFee, 1200);
 });
 
-test('catalogue has 12 products with 4 stones, 4 rings, 2 necklaces and 2 earrings', () => {
-  assert.equal(PRODUCTS.length, 12);
+test('catalogue has 13 products with 4 stones, 5 rings, 2 necklaces and 2 earrings', () => {
+  assert.equal(PRODUCTS.length, 13);
   const counts = Object.fromEntries(CATEGORIES.map((category) => [category.id, 0]));
   for (const product of PRODUCTS) {
     counts[product.category] += 1;
   }
-  assert.deepEqual(counts, { stones: 4, rings: 4, necklaces: 2, earrings: 2 });
+  assert.deepEqual(counts, { stones: 4, rings: 5, necklaces: 2, earrings: 2 });
   assert.equal(new Set(PRODUCTS.map((product) => product.id)).size, PRODUCTS.length);
   assert.equal(new Set(PRODUCTS.map((product) => product.name)).size, PRODUCTS.length);
   assert.equal(new Set(PRODUCTS.map((product) => product.code)).size, PRODUCTS.length);
@@ -69,7 +69,10 @@ test('every product is complete, on-brand and points at an existing image', () =
   for (const product of PRODUCTS) {
     assert.match(product.id, /^[a-z0-9-]+$/);
     assert.ok(Number.isInteger(product.price) && product.price > 0, `${product.id} price`);
-    assert.ok(product.caratTotal > 0, `${product.id} caratTotal`);
+    assert.ok(product.caratTotal >= 0, `${product.id} caratTotal is not negative`);
+    if (product.category === 'stones') {
+      assert.ok(product.caratTotal > 0, `${product.id} stone caratTotal`);
+    }
     assert.ok(product.caratTotal < 3, `${product.id} caratTotal plausible`);
     assert.ok(product.imageAlt.length > 20, `${product.id} alt text`);
     assert.ok(product.short.length > 20, `${product.id} short`);
@@ -94,6 +97,53 @@ test('every product is complete, on-brand and points at an existing image', () =
       assert.ok(product.options.hint.length > 10);
     }
   }
+});
+
+test('the 12 Jyotirlinga Kada is a silver ring with its own cleaned product image', () => {
+  const kada = PRODUCTS.find((product) => product.id === 'jyotirlinga-kada');
+  assert.ok(kada, 'kada product exists');
+  assert.equal(kada.code, 'R–05');
+  assert.equal(kada.category, 'rings');
+  assert.equal(kada.name, '12 Jyotirlinga Kada');
+  assert.equal(kada.caratTotal, 0);
+  assert.equal(kada.stone, undefined);
+  assert.equal(kada.image, 'assets/img/jyotirlinga-kada.jpg');
+  assert.match(kada.meta, /92\.5 sterling silver/i);
+  assert.match(kada.description, /twelve Jyotirlinga panels/i);
+  assert.match(kada.description, /honeycomb lattice/i);
+  assert.ok(kada.specs.some((spec) => /92\.5 sterling silver/i.test(spec.value)));
+  assert.deepEqual(kada.options.values, ['2.4 in', '2.6 in', '2.8 in']);
+  assert.equal(kada.options.defaultValue, '2.6 in');
+  const home = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.match(home, /src="assets\/img\/jyotirlinga-kada\.jpg"/);
+  assert.match(home, /href="product\.html\?id=jyotirlinga-kada"/);
+  assert.match(home, /12 Jyotirlinga Kada\./);
+  assert.match(home, /data-category-count="rings">5</);
+  const shop = readFileSync(path.join(ROOT, 'shop.html'), 'utf8');
+  assert.match(shop, /five rings/i);
+});
+
+test('the Kada spotlight sits directly below the hero and product cards show full portraits', () => {
+  const home = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const heroIndex = home.indexOf('class="hero--maison"');
+  const spotlightIndex = home.indexOf('class="kada-spotlight');
+  const stripIndex = home.indexOf('class="no-strip');
+  const stonesIndex = home.indexOf('id="stones"');
+  assert.ok(heroIndex >= 0, 'home page has the hero');
+  assert.ok(spotlightIndex > heroIndex, 'spotlight follows the hero');
+  assert.ok(spotlightIndex < stripIndex, 'spotlight comes before the standards strip');
+  assert.ok(stripIndex < stonesIndex, 'standards strip still precedes the stone section');
+  assert.match(home, /href="#silver-edition"/);
+  const css = readFileSync(path.join(ROOT, 'assets/css/site.css'), 'utf8');
+  assert.match(css, /\.card__img\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*5;/);
+  const mediaRatios = [...css.matchAll(/\.card__media\s*\{[^}]*aspect-ratio:\s*([^;]+);/g)].map(
+    (match) => match[1].replace(/\s+/g, ''),
+  );
+  assert.ok(mediaRatios.length > 0, 'card media declares an aspect ratio');
+  assert.deepEqual(
+    mediaRatios,
+    mediaRatios.map(() => '4/5'),
+  );
 });
 
 test('product codes follow their category prefix in catalogue order', () => {
